@@ -76,7 +76,7 @@ jobs:
             cache-lychee-
 
       - name: Check links with lychee
-        uses: lycheeverse/lychee-action@v2.8.0
+        uses: lycheeverse/lychee-action@v2.9.0
         with:
           fail: true
           args: --root-dir public public

@@ -19,7 +19,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: "24"
           cache: npm
@@ -28,7 +28,7 @@ jobs:
         run: npm ci
 
       - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3.2.1
+        uses: peaceiris/actions-hugo@v3.3.0
         with:
           hugo-version: "0.139.4"
           extended: true

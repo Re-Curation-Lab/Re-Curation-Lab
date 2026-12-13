@@ -1,125 +1,36 @@
 # Re-Curation Lab website (Hugo)
 
-baseURL = 'https://re-curation-lab.github.io/'  # CI overrides this from the repo name (see build.yml)
+# CI overrides baseURL from the repo name (see .github/workflows/build.yml).
+baseURL = 'https://re-curation-lab.github.io/'
 languageCode = 'en-us'
 title = 'Re-Curation Lab'
-theme = 'clean-hugo'
 timeZone = 'America/Denver'
 
 enableRobotsTXT = true
+disableKinds = ['taxonomy', 'term', 'section', 'rss']
 
-[sitemap]
-  changefreq = 'weekly'
-  filename = 'sitemap.xml'
-  priority = 0.5
-
-[markup]
-  [markup.goldmark.renderer]
-    unsafe = true
-  [markup.highlight]
-    style = 'monokai'
-    lineNos = false
-    noClasses = false
-    codeFences = true
-    guessSyntax = true
+[markup.goldmark.renderer]
+  unsafe = true
 
 [params]
-  author = 'Re-Curation Lab'
-  description = 'TODO: one-line description of Re-Curation Lab.'
-  blog_title = 'Blog'
+  description = 'Empowering repositories to continuously improve their metadata.'
+  github = 'https://github.com/Re-Curation-Lab'
+  footer = 'Re-Curation Lab is a Colorado nonprofit corporation.'
 
-  [params.footer]
-    mission = '''Re-Curation Lab is a Colorado nonprofit corporation.'''  # TODO: confirm wording
-    # Hide the theme's "© year Site Title" line (default: shown)
-    copyright = false
-
-    # Optional license line and badge; each key is optional
-    [params.footer.license]
-      text = '''All content is available under a Creative Commons
-        <a href="https://creativecommons.org/licenses/by/4.0/">Attribution
-        4.0 International license</a>, except where otherwise stated.'''
-      url = 'https://creativecommons.org/licenses/by/4.0/'
-      image = 'images/cc-by.png'
-      imageAlt = 'CC BY 4.0'
-
-  [params.theme]
-    enableFontAwesome = true
-
-    [params.theme.fonts]
-      heading = 'Poppins'
-      body = 'Nunito Sans'
-
-    # Keys not listed here fall back to themes/clean-hugo/theme.toml.
-    # heroBg and link are unset: the banner uses brand, links use action.
-    [params.theme.colors]
-      # Brand: nav, footer, h1/h2, main button. textOnDark sits on it.
-      brand = '#263E47'
-      # Main button when hovered.
-      brandHover = '#E77C65'
-      # Outline button borders, focus rings, How it works icons. No text on it.
-      brandOutline = '#8DB9A7'
-      # Tag chips, table headers, section dividers. Brand-colored text on it.
-      brandTint = '#C9DED3'
-
-      # Section backgrounds: full-width bands on landing pages.
-      # Light bands. Dark text on it.
-      sectionLightBg = '#DCE9E2'
-      # Dark bands. textOnDark on it.
-      sectionDarkBg = '#1A2C33'
-
-      # Action: teal for filters, focus rings, and links. Separate from brand.
-      action = '#B8472F'
-      # Text and thin borders on actionLight.
-      actionDark = '#6E2A1B'
-      # Light bands. Dark text on it.
-      actionLight = '#F8E2DA'
-
-      # Small highlights. Not brand or action.
-      # Search highlights and featured card borders. textStrong on it.
-      highlight = '#E5BC5B'
-      # Pink accent bars. textStrong on it.
-      accentLight = '#F1D99A'
-
-      # Text and surfaces.
-      # Page background. Body text sits on it.
-      pageBg = '#F6F0E7'
-      # Card, dropdown, and white-button backgrounds.
-      surface = '#FFFCF7'
-      # Text on brand, the hero, and dark bands. Same cream as surface.
-      textOnDark = '#F6F0E7'
-      # Card borders, dividers, inactive filter chips.
-      border = '#D9D2C5'
-      # Paragraphs and lists.
-      text = '#2F3B40'
-      # Bold text, card titles, and text on yellow, pink, and green.
-      textStrong = '#17262C'
-
-      # Links when hovered.
-      linkHover = '#8E3521'
-      # Nav link hover, links in dark bands, search focus ring.
-      linkOnDark = '#E5BC5B'
-
-      # Blog cards with no image. The title on the tile is textOnDark.
-      blogPlaceholder1 = '#8DB9A7'
-      blogPlaceholder2 = '#E77C65'
-
-      # Member colors. Tags, pathways, and charts only.
-      memberGreen = '#3F7D4E'
-      memberRed = '#B0413E'
-      memberNavy = '#1F3A5F'
-      memberSky = '#5B9BD5'
-
+# Top bar links. Anchors point at sections on the home page.
 [[menu.main]]
-  name = 'Home'
-  url = '/'
+  name = 'Mission'
+  url = '#mission'
   weight = 1
-
-# [[menu.main]]
-#   name = 'About'
-#   url = '/about/'
-#   weight = 2
-
-# [[menu.main]]
-#   name = 'Blog'
-#   url = '/blog/'
-#   weight = 3
+[[menu.main]]
+  name = 'What we do'
+  url = '#what-we-do'
+  weight = 2
+[[menu.main]]
+  name = 'Our team'
+  url = '#team'
+  weight = 3
+[[menu.main]]
+  name = 'GitHub ↗'
+  url = 'https://github.com/Re-Curation-Lab'
+  weight = 4

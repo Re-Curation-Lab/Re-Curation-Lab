@@ -1,0 +1,12 @@
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+    <nav class="topbar-links" aria-label="Main">
+      {{ range site.Menus.main }}
+        {{ $url := .URL }}
+        {{ if hasPrefix $url "#" }}{{ $url = printf "%s%s" ("/" | relURL) $url }}{{ end }}
+        <a href="{{ $url }}"{{ if hasPrefix .URL "http" }} rel="noopener"{{ end }}>{{ .Name }}</a>
+      {{ end }}
+    </nav>
+  </div>
+</header>

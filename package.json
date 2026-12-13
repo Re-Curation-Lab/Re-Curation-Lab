@@ -1,7 +1,7 @@
 {
   "name": "recuration-lab-site",
   "private": true,
-  "description": "PostCSS deps for clean-hugo theme (Hugo asset pipeline)",
+  "description": "Build tooling for the Re-Curation Lab Hugo site",
   "engines": {
     "node": ">=24"
   },

@@ -1,8 +1,93 @@
 ---
 title: "Re-Curation Lab"
-draft: false
-layout: splash
-description: "TODO: short tagline."
-hero:
-  image: "/images/orb/orb-home.svg"
+hero: "Empowering repositories to continuously improve their metadata."
+
+# From Article IV of the Articles of Incorporation.
+mission:
+  lead: "Re-Curation Lab advances open science and public knowledge by:"
+  items:
+    - "developing, maintaining, and freely distributing open-source tools and methods for metadata evaluation and improvement;"
+    - "measuring and increasing the connectivity of research outputs through the application of persistent identifiers;"
+    - "disseminating research, educational materials, and technical resources produced in the public interest; and"
+    - "supporting the continuous improvement of research data infrastructure for the benefit of the scientific community and the general public."
+
+work:
+  - kicker: "Learn"
+    title: "Training"
+    link: "#guides"
+    linkText: "See the guides"
+    text: "Tutorials and training materials for repository managers and data curators, and talks and workshops at community events such as the AGU Fall Meeting and DataCite meetings."
+  - kicker: "Build"
+    title: "Re-curation tools"
+    link: "#tools"
+    linkText: "See the tools"
+    text: "Open-source tools for evaluating metadata completeness, measuring connectivity through persistent identifiers (ORCID, ROR, DOI), and applying improvements that make research outputs more discoverable and reusable. Free to use under open-source licenses."
+  - kicker: "Measure"
+    title: "Repository assessment"
+    text: "We work with repositories and funders to see where their metadata stand and put re-curation approaches into practice, adapting the methods to local needs."
+
+# Cross-posted from Re-Curation Watch (https://metadata-game-changers.github.io/recuration-watch/).
+toolsHome: "https://metadata-game-changers.github.io/recuration-watch/"
+guides:
+  - kicker: "New here? · For repository managers"
+    title: "Repository Guide"
+    url: "https://metadata-game-changers.github.io/recuration-watch/guide.html"
+    text: "A hands-on first session with your own repository: measure, drill down, retrieve identifiers, re-curate, end to end."
+  - kicker: "Running a program? · For consortium leaders"
+    title: "Consortium Guide"
+    url: "https://metadata-game-changers.github.io/recuration-watch/consortiumGuide.html"
+    text: "Find your bright spots, learn from them, and spread their practices across your membership, with a PDF to share with members."
+
+tools:
+  - kicker: "Watch · Trends"
+    title: "Repository History"
+    url: "https://metadata-game-changers.github.io/recuration-watch/repositoryHistory.html"
+    text: "Scores a repository’s metadata completeness for each registered year and plots how it evolves, as line trends, a grid of radar plots, or an animated movie."
+  - kicker: "Measure · FAIR and Projects"
+    title: "Metadata Completeness"
+    url: "https://metadata-game-changers.github.io/recuration-watch/completeness.html"
+    text: "Measures metadata completeness using the MGC FAIR and Project use cases, one concept at a time."
+  - kicker: "Measure · Identifiers"
+    title: "Metadata Connectivity"
+    url: "https://metadata-game-changers.github.io/recuration-watch/metadataConnectivity.html"
+    text: "Measures how well creators, contributors, funders, publishers, and rights carry the identifiers that connect them, and finds quick wins."
+  - kicker: "Watch · Activity"
+    title: "Repository Activity"
+    url: "https://metadata-game-changers.github.io/recuration-watch/repo-activity.html"
+    text: "Explores a repository’s curation activity over time (creates, updates, and publishes) to demonstrate and understand active collection curation."
+  - kicker: "Watch · Curation"
+    title: "Re-Curation Watch"
+    url: "https://metadata-game-changers.github.io/recuration-watch/recurationWatch.html"
+    text: "Browses a repository’s most recent updates, or the full curation history of a single DOI, to see re-curation as it happens."
+  - kicker: "Retrieve · Organizations"
+    title: "ROR Retriever"
+    url: "https://metadata-game-changers.github.io/recuration-watch/rorRetriever.html"
+    text: "Matches affiliation, funder, and publisher names to ROR identifiers using the same affiliation-matching strategies DataCite, Crossref, and ROR use."
+  - kicker: "Retrieve · People"
+    title: "ORCID Retriever"
+    url: "https://metadata-game-changers.github.io/recuration-watch/orcidRetriever.html"
+    text: "Finds ORCID iDs for lists of people, showing each candidate’s most recent employment and journal so the right person is easy to pick."
+  - kicker: "Measure · Organizations"
+    title: "Organization Completeness"
+    url: "https://metadata-game-changers.github.io/recuration-watch/organizationCompleteness.html"
+    text: "Finds every repository that holds records carrying an organization’s ROR, across all of DataCite, then scores the organization’s metadata in each of the places researchers publish."
+  - kicker: "Watch · Automation"
+    title: "Metrics Viewer"
+    url: "https://metadata-game-changers.github.io/recuration-watch/metricsViewer.html"
+    text: "Views the score histories that metrics-watch builds automatically: a fork-and-forget GitHub Action that scores your repository’s metadata every month."
+
+# From Form 1023 Part I, line 9 and the Articles of Incorporation.
+team:
+  - name: "Ted Habermann"
+    role: "President"
+  - name: "Jamaica Jones"
+    role: "Secretary"
+  - name: "Ricardo Hartley Belmar"
+    role: "Director"
+  - name: "Bryan Gee"
+    role: "Director"
+  - name: "Lindsay Powers"
+    role: "Director"
+  - name: "Jim Riley"
+    role: "Director"
 ---

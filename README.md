@@ -1,6 +1,13 @@
 # Re-Curation Lab website
 
-Hugo site for Re-Curation Lab. Started as a copy (not a fork) of the [Open Science Coalition site](https://github.com/open-science-coalition/open-science-coalition.github.io), whose `clean-hugo` theme in `themes/clean-hugo/` was itself copied from the [pyOpenSci website](https://github.com/pyopensci/pyopensci.github.io).
+Hugo site for Re-Curation Lab. It started as a copy of the [Open Science Coalition site](https://github.com/open-science-coalition/open-science-coalition.github.io) and now uses its own layouts, styled after [Re-Curation Watch](https://metadata-game-changers.github.io/recuration-watch/).
+
+## Editing the site
+
+* Home page text (hero, mission, what we do, guides, tools, team): `content/_index.md`
+* Top bar links and footer line: `hugo.toml`
+* Page templates: `layouts/`
+* Styles: `static/css/site.css`
 
 ## Prerequisites
 

@@ -132,20 +132,4 @@
     vertical-align: middle;
     filter: invert(1) brightness(1.6);
   }
-
-  &__netlify {
-    margin-top: $spacing-sm;
-    text-align: center;
-
-    a {
-      display: inline-block;
-      line-height: 0;
-    }
-
-    img {
-      display: block;
-      height: auto;
-      max-width: 5rem;
-    }
-  }
 }

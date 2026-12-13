@@ -28,4 +28,4 @@ Output goes to `public/`. Do not commit `public/`, `resources/`, or `.hugo_build
 
 ## Deploy
 
-GitHub Actions builds the site and publishes it to GitHub Pages on push to `main` (`.github/workflows/deploy.yml`). `netlify.toml` is kept for optional PR previews; it needs its own Netlify project.
+GitHub Actions builds the site and publishes it to GitHub Pages on push to `main` (`.github/workflows/deploy.yml`). Pull requests get a build and link check (`.github/workflows/checks.yml`) but no preview site.

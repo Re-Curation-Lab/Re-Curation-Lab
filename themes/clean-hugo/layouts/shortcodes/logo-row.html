@@ -1,0 +1,18 @@
+{{- /* logo-row: a wrapping row of linked logos.
+
+  Put one logo per line, with fields separated by "|":
+    src|alt|href|scale
+
+  scale is optional (default 1). Use it to even out the visual weight
+  of logos with different shapes. Styles: assets/css/_logo-row.scss
+*/ -}}
+<div class="logo-row">
+{{- range split (trim .Inner "\n ") "\n" }}
+{{- $p := split (trim . " ") "|" }}
+  <a class="logo-row__item" href="{{ index $p 2 }}">
+    <img src="{{ index $p 0 | relURL }}" alt="{{ index $p 1 }}"
+      loading="lazy"
+      {{- with index $p 3 }} style="--s:{{ . }}"{{ end }}>
+  </a>
+{{- end }}
+</div>

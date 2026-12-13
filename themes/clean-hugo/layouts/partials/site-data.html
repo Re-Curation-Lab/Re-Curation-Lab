@@ -1,0 +1,16 @@
+{{/*
+  Return the site's data files (everything in data/).
+
+  Hugo 0.156 replaced site.Data with hugo.Data; the old name was later
+  removed. This supports both. Once the minimum Hugo version is 0.156,
+  use hugo.Data directly and delete this partial.
+
+  Usage: {{ $topics := (partial "site-data.html").blog_topics }}
+*/}}
+{{ $data := dict }}
+{{ if ge hugo.Version "0.156.0" }}
+  {{ $data = hugo.Data }}
+{{ else }}
+  {{ $data = site.Data }}
+{{ end }}
+{{ return $data }}

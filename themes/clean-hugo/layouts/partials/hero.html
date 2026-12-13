@@ -1,0 +1,68 @@
+{{ $hero := .Params.hero | default dict }}
+{{ $heroColorParam := $hero.color }}
+{{ $heroColor := "var(--color-hero-bg)" }}
+{{ if $heroColorParam }}
+  {{ $colorTokens := dict
+      "primary" "var(--color-action)"
+      "action" "var(--color-action)"
+      "primarydark" "var(--color-action-dark)"
+      "primary-dark" "var(--color-action-dark)"
+      "actiondark" "var(--color-action-dark)"
+      "action-dark" "var(--color-action-dark)"
+      "primarylight" "var(--color-action-light)"
+      "primary-light" "var(--color-action-light)"
+      "actionlight" "var(--color-action-light)"
+      "action-light" "var(--color-action-light)"
+      "secondary" "var(--color-highlight)"
+      "highlight" "var(--color-highlight)"
+      "accent" "var(--color-accent)"
+      "accentlight" "var(--color-accent-light)"
+      "accent-light" "var(--color-accent-light)"
+      "neutral" "var(--color-docs-header-bg)"
+      "brand" "var(--color-brand)"
+      "herobg" "var(--color-hero-bg)"
+      "hero" "var(--color-hero-bg)"
+    }}
+  {{ $normalized := lower (replace $heroColorParam " " "") }}
+  {{ $lookup := index $colorTokens $normalized }}
+  {{ if $lookup }}
+    {{ $heroColor = $lookup }}
+  {{ else }}
+    {{ $heroColor = $heroColorParam }}
+  {{ end }}
+{{ end }}
+{{ $title := .Title }}
+{{ $subtitle := $hero.subtitle }}
+{{ $excerpt := .Description | default $hero.excerpt }}
+{{ $buttons := $hero.buttons }}
+{{ $heroImage := $hero.image }}
+
+{{ if $heroImage }}
+<section class="hero hero--image"
+  style="background-color: {{ $heroColor | safeCSS }};
+    background-image: url('{{ $heroImage | relURL }}');">
+{{ else }}
+<section class="hero" style="background-color: {{ $heroColor | safeCSS }};">
+{{ end }}
+  <div class="container">
+    <div class="hero__grid">
+      <div class="hero__content">
+        <h1 class="hero__title">{{ $title | safeHTML }}</h1>
+        {{ with $subtitle }}<p class="hero__subtitle">{{ . }}</p>{{ end }}
+        {{ with $excerpt }}<p class="hero__excerpt">{{ . | markdownify }}</p>{{ end }}
+        {{ with $buttons }}
+          <div class="hero__actions btn-group" role="group" aria-label="Primary actions">
+            {{ range . }}
+              {{ $href := .url }}
+              {{ if not (hasPrefix $href "http") }}
+                {{ $href = relURL $href }}
+              {{ end }}
+              {{ $variant := .variant | default "outline-on-dark" }}
+              <a class="btn btn--{{ $variant }} btn--lg" href="{{ $href }}">{{ .label }}</a>
+            {{ end }}
+          </div>
+        {{ end }}
+      </div>
+    </div>
+  </div>
+</section>

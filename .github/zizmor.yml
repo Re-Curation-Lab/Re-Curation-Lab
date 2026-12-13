@@ -1,0 +1,4 @@
+rules:
+  # Prefers `$/` over `./` for local workflows, but actionlint 1.7.12 rejects `$/`.
+  self-repository:
+    disable: true

@@ -1,0 +1,66 @@
+<footer id="footer" class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__follow">
+      <ul class="social-icons">
+        {{ range .Site.Params.footer.links }}
+          <li>
+            <a
+              href="{{ .url }}"
+              class="site-footer__social-link"
+              aria-label="{{ .label }}"
+              data-tooltip="{{ .label }}"
+              {{ if .rel_me }}rel="nofollow noopener noreferrer me"{{ else }}rel="nofollow noopener noreferrer"{{ end }}
+            >
+              <i class="{{ .icon }}" aria-hidden="true"></i>
+            </a>
+          </li>
+        {{ end }}
+      </ul>
+    </div>
+
+    <div class="site-footer__copyright">
+      {{ with .Site.Params.footer.mission }}
+        <p class="site-footer__mission">{{ . | safeHTML }}</p>
+      {{ end }}
+      {{ $footer := .Site.Params.footer | default dict }}
+      {{ if ne $footer.copyright false }}
+        <p class="site-footer__copy">
+          &copy; {{ now.Format "2006" }} {{ .Site.Title }}
+        </p>
+      {{ end }}
+      {{ with $footer.license }}
+        {{ with .text }}
+          <p class="site-footer__copy">{{ . | safeHTML }}</p>
+        {{ end }}
+        {{ with .image }}
+          {{ $img := . | relURL }}
+          {{ $alt := $footer.license.imagealt | default "License" }}
+          <p class="site-footer__copy">
+            {{ with $footer.license.url }}
+              <a href="{{ . }}" rel="license">
+                <img class="site-footer__license-badge"
+                  src="{{ $img }}" alt="{{ $alt }}">
+              </a>
+            {{ else }}
+              <img class="site-footer__license-badge"
+                src="{{ $img }}" alt="{{ $alt }}">
+            {{ end }}
+          </p>
+        {{ end }}
+      {{ end }}
+    </div>
+
+    {{ if .IsHome }}
+      <div class="site-footer__netlify">
+        <a href="https://www.netlify.com" rel="noopener noreferrer">
+          <img
+            src="{{ "images/netlify-badge-dark.svg" | relURL }}"
+            alt="Deploys by Netlify"
+            width="80"
+            height="36"
+          />
+        </a>
+      </div>
+    {{ end }}
+  </div>
+</footer>

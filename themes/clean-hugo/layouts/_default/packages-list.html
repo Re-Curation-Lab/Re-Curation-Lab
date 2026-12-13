@@ -1,0 +1,70 @@
+{{ define "main" }}
+
+{{ partial "hero.html" . }}
+
+{{ $scratch := newScratch }}
+{{ partial "metrics/build-stats.html" (dict "context" . "set" "packages" "scratch" $scratch) }}
+{{ partial "metrics-bar-render.html" (dict "stats" ($scratch.Get "stats")) }}
+
+<div class="packages-page__content">
+  <div class="container">
+    {{ .Content }}
+  </div>
+</div>
+
+{{ if (partial "site-data.html").packages }}
+<script>
+window.pyOpenSciPackages = {{ (partial "site-data.html").packages | jsonify | safeJS }};
+if (typeof getPackageCitation === 'function' && Array.isArray(window.pyOpenSciPackages)) {
+  window.pyOpenSciPackages = window.pyOpenSciPackages.map(function (pkg) {
+    return Object.assign({}, pkg, { citation: getPackageCitation(pkg) });
+  });
+}
+</script>
+<div x-data="packageFilter()" x-init="initPackages(window.pyOpenSciPackages)">
+
+  <div class="packages-page__partner-nav">
+    <div class="container">
+      <a href="/packages/astropy/" class="partner-button partner-button--astropy">
+        <img src="https://img.shields.io/badge/Affiliated-Astropy-orange.svg?style=flat" alt="Astropy Affiliated" />
+        <span>View Astropy Packages</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="packages-page__controls">
+    <div class="container">
+      {{ partial "packages/filters.html" (dict "searchPlaceholder" "Search packages...") }}
+    </div>
+  </div>
+
+  <section class="packages-page__section">
+    <div class="container">
+      {{ partial "heading.html" (dict "level" 2 "text" "pyOpenSci Accepted Packages") }}
+      {{ partial "packages/grid.html" (dict "activeOnly" true) }}
+    </div>
+  </section>
+
+  <section
+    class="blog-archives packages-page__archives"
+    aria-labelledby="archived-packages-heading"
+  >
+    <div class="container">
+      <div class="intro">
+        {{ partial "heading.html" (dict "level" 2 "id" "archived-packages-heading" "text" "Archived Packages") }}
+        <p>
+          Archived packages are packages that have successfully completed peer review
+          but are no longer actively maintained.
+        </p>
+      </div>
+      {{ partial "packages/grid.html" (dict "activeOnly" false) }}
+    </div>
+  </section>
+</div>
+{{ else }}
+<div class="packages-page__empty container">
+  <p>No package data found. Add packages to <code>data/packages.yml</code> to display them here.</p>
+</div>
+{{ end }}
+
+{{ end }}

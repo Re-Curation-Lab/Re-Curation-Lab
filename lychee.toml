@@ -24,6 +24,6 @@ user_agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTM
 # 401/403 are common on bot-protected pages. 429 is rate limiting.
 accept = ["200..=403", "429"]
 
-include_fragments = false
+include_fragments = "none"
 scheme = ["https", "file"]
 include_verbatim = false

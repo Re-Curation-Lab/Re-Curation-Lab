@@ -58,6 +58,11 @@ hugo server --disableFastRender
 `npm run dev` runs the same server. `.claude/launch.json` (untracked) holds a `hugo`
 configuration for the Claude Code browser preview.
 
+On Ted's Mac the Homebrew `hugo` in `/usr/local/bin` is 0.74 and cannot read `hugo.toml`;
+Hugo 0.139.4 Extended is installed at `~/.local/bin/hugo` (downloaded from the gohugoio
+release, checksum verified) and `.claude/launch.json` points at that path. Node 24 / nvm
+are not installed there; the site builds without them (no PostCSS pipeline is used yet).
+
 Production build (what CI runs, with `--baseURL` derived from the repo name):
 
 ```

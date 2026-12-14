@@ -47,23 +47,29 @@
 
   <section id="tools" class="section">
     <h2 class="section-title">Tools</h2>
-    <p class="section-sub">Free, browser-based tools that work with any DataCite repository: nothing to install, no account. They run on <a href="{{ $p.toolsHome }}" rel="noopener">Re-Curation Watch</a>.</p>
+    <p class="section-sub">Free, browser-based tools that work with any DataCite repository or Crossref journal or member: nothing to install, no account. They run on <a href="{{ $p.toolsHome }}" rel="noopener">Re-Curation Watch</a>.</p>
     <div class="pipe">
-      The tools work as a pipeline. <b>Measure</b> a repository&rsquo;s completeness and connectivity
+      The tools work as a pipeline. <b>Measure</b> a repository&rsquo;s or journal&rsquo;s completeness and connectivity
       <span class="arrow">→</span> <b>drill down</b> to the people and organizations missing identifiers
       <span class="arrow">→</span> <b>retrieve</b> their RORs and ORCIDs
       <span class="arrow">→</span> <b>re-curate</b> your metadata and watch completeness improve.
     </div>
-    <div class="grid">
-      {{ range $p.tools }}
-      <div class="card">
-        <span class="kicker">{{ .kicker }}</span>
-        <h3><a href="{{ .url }}" rel="noopener">{{ .title }}</a></h3>
-        <p>{{ .text }}</p>
-        <div class="go"><a href="{{ .url }}" rel="noopener">Open {{ .title }} →</a></div>
+    {{ range $p.toolGroups }}
+    <div class="group">
+      <h3 class="group-title">{{ .title }}</h3>
+      <p class="group-sub">{{ .text }}{{ if .home }} <a href="{{ .home }}" rel="noopener">{{ .homeText }} →</a>{{ end }}</p>
+      <div class="grid">
+        {{ range .tools }}
+        <div class="card">
+          <span class="kicker">{{ .kicker }}</span>
+          <h3><a href="{{ .url }}" rel="noopener">{{ .title }}</a></h3>
+          <p>{{ .text }}</p>
+          <div class="go"><a href="{{ .url }}" rel="noopener">Open {{ .title }} →</a></div>
+        </div>
+        {{ end }}
       </div>
-      {{ end }}
     </div>
+    {{ end }}
   </section>
 
   <section id="team" class="section">

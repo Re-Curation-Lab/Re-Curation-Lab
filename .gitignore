@@ -6,5 +6,6 @@ resources/
 .lycheecache
 
 # local agent / test work (never commit)
+.claude/
 .cursor/
 _law_tests/

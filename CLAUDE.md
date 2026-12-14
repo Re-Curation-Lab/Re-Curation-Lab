@@ -19,8 +19,10 @@ request.
 ## Where things live
 
 - `content/_index.md` — **all home-page content**, as YAML front matter (the body is empty):
-  `hero`, `mission` (lead + items), `work` (What we do cards), `guides`, `tools`, `team`.
-  `toolsHome` is the Re-Curation Watch URL the Tools section links to.
+  `hero`, `mission` (lead + items), `work` (What we do cards), `guides`, `toolGroups`
+  (DataCite repositories / Crossref journals and publishers / Retrieve identifiers, each with
+  its own `home` link and `tools` cards), `team`. `toolsHome` is the Re-Curation Watch URL the
+  Tools intro links to.
 - `hugo.toml` — site title, `params.description` (meta description), `params.footer`
   (the footer line), `params.github`, and the top-bar `[[menu.main]]` entries. Menu URLs
   that start with `#` are turned into home-page anchors by `layouts/partials/topbar.html`.
@@ -39,9 +41,10 @@ request.
 - `lychee.toml` / `.lycheeignore` — link-checker config for the PR check.
 
 The Guides and Tools sections are **cross-posted from Re-Curation Watch**. When a tool is
-added, renamed, or retired on that site (its `index.html` in the `recuration-watch` repo),
-update the `guides`/`tools` entries here (title, kicker, URL, one-sentence description) so
-the two stay in sync. Link checking in CI will catch a broken URL but not a stale name.
+added, renamed, or retired on that site, update the matching entries here (title, kicker, URL,
+one-sentence description) so the two stay in sync: the DataCite group mirrors its `index.html`,
+the Crossref group mirrors `crossrefTools.html` (in the `recuration-watch` repo), and the two
+Retrievers appear on both. Link checking in CI will catch a broken URL but not a stale name.
 
 ## Running locally
 

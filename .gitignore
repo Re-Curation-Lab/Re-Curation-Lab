@@ -7,5 +7,6 @@ resources/
 
 # local agent / test work (never commit)
 .claude/
+CLAUDE.local.md
 .cursor/
 _law_tests/

@@ -58,10 +58,9 @@ hugo server --disableFastRender
 `npm run dev` runs the same server. `.claude/launch.json` (untracked) holds a `hugo`
 configuration for the Claude Code browser preview.
 
-On Ted's Mac the Homebrew `hugo` in `/usr/local/bin` is 0.74 and cannot read `hugo.toml`;
-Hugo 0.139.4 Extended is installed at `~/.local/bin/hugo` (downloaded from the gohugoio
-release, checksum verified) and `.claude/launch.json` points at that path. Node 24 / nvm
-are not installed there; the site builds without them (no PostCSS pipeline is used yet).
+Machine-specific notes (where Hugo lives, what is or is not installed, push credentials)
+go in `CLAUDE.local.md`, which is untracked and read automatically by Claude Code. Keep
+this file true for everyone who works on the site.
 
 Production build (what CI runs, with `--baseURL` derived from the repo name):
 
@@ -86,11 +85,14 @@ or `.claude/` (all in `.gitignore`).
 
 ## Git / PRs
 
-- Branch off `main` for changes; keep PRs scoped to one logical change.
-- This Claude Code environment has **no GitHub credentials** (no `gh`, HTTPS prompts are
-  disabled, no SSH key registered). Commit locally; Ted pushes and opens/merges PRs via
-  GitHub Desktop. Give the push command and a
+- Two people (Ted and Erin) work on this site, each with Claude Code on their own Mac.
+  **Pull `main` before starting a change** — most of the site's text lives in
+  `content/_index.md`, so stale checkouts conflict there.
+- Branch off `main` for changes; keep PRs scoped to one logical change; the other
+  person reviews/merges.
+- Check `CLAUDE.local.md` for whether this machine's Claude Code environment can push.
+  If it cannot, commit locally and give the push command plus a
   `https://github.com/Re-Curation-Lab/Re-Curation-Lab.github.io/compare/main...<branch>` URL
-  plus a suggested PR title/body.
+  and a suggested PR title/body for the person to open via GitHub Desktop.
 - End commit messages with: `Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>`
-- Don't commit `.claude/` or `.DS_Store`.
+- Don't commit `.claude/`, `CLAUDE.local.md`, or `.DS_Store`.

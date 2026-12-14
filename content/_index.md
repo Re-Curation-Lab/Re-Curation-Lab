@@ -6,10 +6,11 @@ hero: "Empowering repositories to continuously improve their metadata."
 mission:
   lead: "Re-Curation Lab advances open science and public knowledge by:"
   items:
+    - "continuously improving metadata with repository and journal teams - planning, implementing, and measuring to demonstrate success;"
     - "developing, maintaining, and freely distributing open-source tools and methods for metadata evaluation and improvement;"
-    - "measuring and increasing the connectivity of research outputs through the application of persistent identifiers;"
+    - "increasing connectivity of research outputs with persistent identifiers for people, organizations, funders, instruments, and research outputs;"
     - "disseminating research, educational materials, and technical resources produced in the public interest; and"
-    - "supporting the continuous improvement of research data infrastructure for the benefit of the scientific community and the general public."
+    - "supporting improvement of research data infrastructure for the benefit of the scientific community and the general public."
 
 work:
   - kicker: "Learn"
@@ -30,13 +31,17 @@ work:
 toolsHome: "https://metadata-game-changers.github.io/recuration-watch/"
 guides:
   - kicker: "New here? · For repository managers"
-    title: "Repository Guide"
+    title: "DataCite Repository Guide"
     url: "https://metadata-game-changers.github.io/recuration-watch/guide.html"
     text: "A hands-on first session with your own repository: measure, drill down, retrieve identifiers, re-curate, end to end."
   - kicker: "Running a program? · For consortium leaders"
-    title: "Consortium Guide"
+    title: "DataCite Consortium Guide"
     url: "https://metadata-game-changers.github.io/recuration-watch/consortiumGuide.html"
     text: "Find your bright spots, learn from them, and spread their practices across your membership, with a PDF to share with members."
+  - kicker: "Got journals? · For journal managers"
+    title: "Crossref Metadata Guide"
+    url: "https://metadata-game-changers.github.io/recuration-watch/crossrefGuide.html"
+    text: "A hands-on first session with your journal: see history, measure, drill down, retrieve identifiers, re-curate, end to end."
 
 tools:
   - kicker: "Watch · Trends"
